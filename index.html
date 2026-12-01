@@ -503,7 +503,7 @@ function rockSpawn(k){const r=mul(seed+k*131),m=new THREE.Mesh(new THREE.Dodecah
 function rocksUpd(dt,hard){
 function sfxDummy(){}
 if(hard){if(hardT0<0){hardT0=mt;rkN=0}while(rkN<Math.floor((mt-hardT0)/4)+1){const r=mul(seed+rkN*131);for(let q=0;q<2;q++){const p=plats[Math.floor(r()*plats.length)];rockSpawn2(p.x+(r()-.5)*2.4,p.z+(r()-.5)*2.4,rkN)}rkN++}}
-spread+=((hard?1.25:1)-spread)*Math.min(1,dt*1.2);
+const far=hard&&!matchMedia('(pointer:coarse)').matches;spread+=((far?1.25:1)-spread)*Math.min(1,dt*1.2);
 const gp=plats.find(p=>Math.abs(P.x-p.x)<=3.1&&Math.abs(P.z-p.z)<=3.1&&P.y<=p.top+.05),ox=gp?gp.x:0,oz=gp?gp.z:0;
 plats.forEach(p=>{p.x=p.bx*spread;p.z=p.bz*spread;p.m.position.x=p.x+(hard?(Math.random()-.5)*.1:0);p.m.position.z=p.z+(hard?(Math.random()-.5)*.1:0)});
 if(gp&&state!=='dead'){P.x+=gp.x-ox;P.z+=gp.z-oz}
