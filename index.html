@@ -201,8 +201,8 @@ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat
 const LR=lavaRockTex(),ICE=iceTex();
 const wc=document.createElement('canvas');wc.width=wc.height=4;{const g=wc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,4,4)}const WHT=new THREE.CanvasTexture(wc);
 function resetSide(p){const m=p.m.material[0];m.map=LR.map;m.emissiveMap=LR.em;m.emissive.set(0xffffff);m.emissiveIntensity=.9;m.color.set(0xffffff);m.needsUpdate=true}
-const plats=[];
-for(let i=0;i<25;i++){
+const plats=[],ROWS=4;
+for(let i=0;i<ROWS*5;i++){
 const x=(i%5-2)*10,z=(Math.floor(i/5)-2)*10;
 const side=new THREE.MeshLambertMaterial({map:LR.map,emissiveMap:LR.em,emissive:0xffffff,emissiveIntensity:.9}),topM=new THREE.MeshLambertMaterial({color:0x8a766b});
 const m=new THREE.Mesh(new THREE.BoxGeometry(6,6,6),[side,side,topM,side,side,side]);
@@ -228,7 +228,7 @@ const sc=document.createElement('canvas');sc.width=256;sc.height=64;
 {const g=sc.getContext('2d');g.fillStyle='#fff';g.font='bold 40px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('COMEÇAR',128,34);}
 const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),transparent:true}));sign.scale.set(4,1,1);sign.position.set(0,2.6,-5);lobby.add(sign);
 // decoração do lobby: pedras, placar, computadores
-const grayM=new THREE.MeshLambertMaterial({map:rockTex(),flatShading:true}),woodM=new THREE.MeshLambertMaterial({map:woodTex()}),darkM=new THREE.MeshLambertMaterial({color:0x222222});
+const grayM=new THREE.MeshPhongMaterial({map:rockTex(),flatShading:true,specular:0,shininess:1}),woodM=new THREE.MeshLambertMaterial({map:woodTex()}),darkM=new THREE.MeshLambertMaterial({color:0x222222});
 for(let i=0;i<24;i++){const r=.3+Math.random()*.9,a=Math.random()*Math.PI*2,x=Math.max(-14.5,Math.min(14.5,Math.cos(a)*22)),z=Math.max(-14.5,Math.min(14.5,Math.sin(a)*22));
 if(x<-10.5&&z>-10.5&&z<-1.5)continue;const k=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),grayM);k.position.set(x,r*.4,z);k.rotation.set(Math.random()*3,Math.random()*3,0);k.scale.y=.7;lobby.add(k)}
 function tag(txt,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.font='bold 40px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,34);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(4.8,.6,1);s.position.set(x,y,z);lobby.add(s)}
@@ -260,7 +260,7 @@ const nlc=document.createElement('canvas');nlc.width=512;nlc.height=96;const nlT
 function nLabel(){const g=nlc.getContext('2d');g.clearRect(0,0,512,96);g.font='bold 40px system-ui,sans-serif';g.textAlign='center';g.fillStyle=nS.hostile>0?'#ff6a5a':'#fff';g.fillText('Seu Zé',256,40);g.fillStyle='#333';g.fillRect(156,56,200,16);g.fillStyle='#4dff88';g.fillRect(156,56,200*nS.hp/50,16);nlT.needsUpdate=true}
 const nSp=new THREE.Sprite(new THREE.SpriteMaterial({map:nlT,transparent:true}));nSp.scale.set(3.2,.6,1);nSp.position.y=2.7;npc.add(nSp);nLabel();
 // estátua no fundo do lobby
-const stM=new THREE.MeshLambertMaterial({map:rockTex(),color:0xcfcfcf,flatShading:true});
+const stM=new THREE.MeshPhongMaterial({map:rockTex(),color:0xcfcfcf,flatShading:true,specular:0,shininess:1});
 const pc=document.createElement('canvas');pc.width=256;pc.height=256;{const g=pc.getContext('2d');g.drawImage(stM.map.image,0,0);g.fillStyle='rgba(20,15,12,.85)';g.font='bold 96px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('MAT',128,128)}
 const pil=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.4,1.6),stM);pil.position.set(0,1.2,-13.8);lobby.add(pil);
 const pFront=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(pc)}));pFront.position.set(0,1.2,-12.99);lobby.add(pFront);
@@ -287,7 +287,7 @@ drawBoard([]);
 const board=new THREE.Mesh(new THREE.PlaneGeometry(5,3.3),new THREE.MeshBasicMaterial({map:bT}));board.position.set(-6,3.2,-9.8);lobby.add(board);
 [-8.4,-3.6].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.2,3.2,.2),darkM);p.position.set(x,1.6,-9.9);lobby.add(p)});
 // paisagem vulcânica (só para olhar)
-const rockM=new THREE.MeshLambertMaterial({map:rockTex(),color:0x7a5a50,flatShading:true}),glowM=new THREE.MeshBasicMaterial({color:0xff7a1a});
+const rockM=new THREE.MeshPhongMaterial({map:rockTex(),color:0x7a5a50,flatShading:true,specular:0,shininess:1}),glowM=new THREE.MeshBasicMaterial({color:0xff7a1a});
 function volcano(x,z,r,h){const c=new THREE.Mesh(new THREE.CylinderGeometry(r*.18,r,h,8),rockM);c.position.set(x,-1.5+h/2,z);lobby.add(c);
 const g=new THREE.Mesh(new THREE.CylinderGeometry(r*.16,r*.16,.5,8),glowM);g.position.set(x,-1.5+h+.1,z);lobby.add(g);}
 volcano(0,-80,32,38);
@@ -349,7 +349,7 @@ const d=Math.min(score,20),r=score>=10?(rng(),.9):rng();let a,b,c,txt;
 if(r<.4){a=1+rnd(10+d*2);b=1+rnd(10+d*2);c=a+b;txt=a+'+'+b}
 else if(r<.7){a=2+rnd(10+d*2);b=1+rnd(a-1);c=a-b;txt=a+'−'+b}
 else{a=2+rnd(5+(d>>1));b=2+rnd(5+(d>>1));c=a*b;txt=a+'×'+b}
-const kc=2+rnd(2),s=new Set([c]);while(s.size<26-kc){const w=c+rnd(61)-30;if(w>=0)s.add(w)}
+const kc=2+rnd(2),s=new Set([c]);while(s.size<plats.length+1-kc){const w=c+rnd(61)-30;if(w>=0)s.add(w)}
 const arr=[...s];for(let i=1;i<kc;i++)arr.push(c);for(let i=arr.length-1;i>0;i--){const j=rnd(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}
 return{txt,c,arr};}
 
@@ -502,7 +502,7 @@ npc.position.set(s.x,0,s.z);walk(npc,mv,dt);if(s.pu>0){s.pu-=dt;npc.userData.ra.
 function rockSpawn(k){const r=mul(seed+k*131),m=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+r()*.2,0),grayM);m.position.set((r()-.5)*18,14,(r()-.5)*18);scene.add(m);rocks.push({m,vy:0,hit:0})}
 function rocksUpd(dt,hard){
 function sfxDummy(){}
-if(hard){if(hardT0<0){hardT0=mt;rkN=0}while(rkN<Math.floor((mt-hardT0)/4)+1){const r=mul(seed+rkN*131);for(let q=0;q<2;q++){const p=plats[Math.floor(r()*25)];rockSpawn2(p.x+(r()-.5)*2.4,p.z+(r()-.5)*2.4,rkN)}rkN++}}
+if(hard){if(hardT0<0){hardT0=mt;rkN=0}while(rkN<Math.floor((mt-hardT0)/4)+1){const r=mul(seed+rkN*131);for(let q=0;q<2;q++){const p=plats[Math.floor(r()*plats.length)];rockSpawn2(p.x+(r()-.5)*2.4,p.z+(r()-.5)*2.4,rkN)}rkN++}}
 spread+=((hard?1.25:1)-spread)*Math.min(1,dt*1.2);
 const gp=plats.find(p=>Math.abs(P.x-p.x)<=3.1&&Math.abs(P.z-p.z)<=3.1&&P.y<=p.top+.05),ox=gp?gp.x:0,oz=gp?gp.z:0;
 plats.forEach(p=>{p.x=p.bx*spread;p.z=p.bz*spread;p.m.position.x=p.x+(hard?(Math.random()-.5)*.1:0);p.m.position.z=p.z+(hard?(Math.random()-.5)*.1:0)});
@@ -675,7 +675,7 @@ if(st>=1){stun=st;lay=st;hitC=0}else if(hitC>=2){stun=2.5;lay=2.5;hitC=0}else{st
 if(kb){kbT=.5;kbx=kb.x*10;kbz=kb.z*10;P.vy=Math.max(P.vy,5);P.on=false}}
 function setGloves(g,on){const gl=g.userData.gloves;if(gl)gl.forEach(m=>m.visible=on)}
 function initBoxes(){boxes.forEach(b=>scene.remove(b.m));boxes.length=0;const r=mul(seed+777),used=new Set();
-while(boxes.length<3){const i=Math.floor(r()*25);if(i===12||used.has(i))continue;used.add(i);
+while(boxes.length<3){const i=Math.floor(r()*plats.length);if(i===12||used.has(i))continue;used.add(i);
 const kind=boxes.length===2?'shield':'glove',m=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),new THREE.MeshLambertMaterial(kind==='shield'?{color:0xffffff,emissive:0x7788ff}:{color:0xff3030,emissive:0x902020}));scene.add(m);boxes.push({m,i,kind,on:true,t:0})}}
 function takeBox(i){const b=boxes.find(x=>x.i===i);if(!b||!b.on)return;b.on=false;b.t=15;b.m.visible=false}
 function boxUpd(dt){const tt=clock.elapsedTime;boxes.forEach(b=>{const p=plats[b.i];
