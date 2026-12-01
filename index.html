@@ -871,7 +871,7 @@ function specRound(dt,dm){
  else if(sph==='reset'){rt+=dm;const k=Math.min(1,rt/1.5);cps.forEach(c=>{c.top=3*(1-k);c.m.position.y=c.top-3});lava=1.7-3.2*k;if(k>=1){score++;newRound()}}
  if(!boss)mt+=dm;
  const[oa]=others(),hard=score>=8&&oa>0;if(!boss)rocksUpd(dt,hard)}
-function die(ko){const pv=state;state='dead';sph=(pv==='question'||pv==='resolve'||pv==='reset')?pv:'';best=Math.max(best,score);myD=mt;sendP({st:'dead',sc:score,pt:pts,ld:+mt.toFixed(1)});$('msg').textContent='';
+function die(ko){const pv=state;state='dead';pl.visible=false;if(pl.userData.gl)pl.userData.gl.visible=false;sph=(pv==='question'||pv==='resolve'||pv==='reset')?pv:'';best=Math.max(best,score);myD=mt;sendP({st:'dead',sc:score,pt:pts,ld:+mt.toFixed(1)});$('msg').textContent='';
  const[oa0]=others();
  if(oa0>0){$('ov').style.display='none';deadNote(ko===true?'💥 Você foi nocauteado! Assista até o fim':'🔥 Você morreu! Assista até o fim');return}
  $('t').textContent=ko===true?'💥 Nocauteado!':'🔥 Derretido!';
